@@ -527,5 +527,106 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"fc0f4e2f76d3450bbcf5ca8c7c562e9b","r":1}' crossorigin="anonymous"></script>
+
+<div id="tonton-sticky-widget" style="position: fixed; top: 30%; right: 0; transform: translateY(-50%); z-index: 10000; display: flex; align-items: flex-start;">
+
+  <button id="sticky-btn" style="background: #FFFFFF; color: #1A1A1A; border: 1px solid #E5E5E5; border-right: none; padding: 12px 7px; border-radius: 12px 0 0 12px; cursor: pointer; box-shadow: -2px 2px 10px rgba(0,0,0,0.08); font-weight: 600; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+    <span style="font-size: 1.15em;">🎁</span><span style="writing-mode: vertical-rl; letter-spacing: 2px;">探索 AI 資源</span>
+  </button>
+
+  <div id="sticky-panel" style="display: none; position: absolute; right: 100%; top: 0; margin-right: 15px; width: 320px; background: #ffffff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); border: 1px solid #f1f5f9; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="color: #f8fafc; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+
+      </div>
+      <button id="sticky-close" style="background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 16px; padding: 0; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">✖</button>
+    </div>
+
+    <div style="padding: 20px 20px 10px;">
+      <a href="https://twman.org/#ai-consulting" target="_blank" style="display: block; padding: 12px; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #ffffff; text-decoration: none; text-align: center; border-radius: 10px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(37, 99, 235, 0.35)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(37, 99, 235, 0.25)'">
+        AI 技術討論交流 ➔
+      </a>
+    </div>
+
+    <div style="padding: 15px 20px 8px; font-size: 12px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+      🔥 開源技術與研發資源
+    </div>
+
+    <div style="padding: 0 20px 15px; display: flex; flex-direction: column; gap: 8px;">
+      <a href="https://deep-learning-101.github.io/Large-Language-Model" style="display: block; padding: 10px 12px; text-decoration: none; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe'; this.style.color='#1e40af'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'; this.style.color='#334155'">🤖 LLM 與 Agent 資源大全</a>
+      
+      <a href="https://deep-learning-101.github.io/Computer-Vision" style="display: block; padding: 10px 12px; text-decoration: none; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe'; this.style.color='#1e40af'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'; this.style.color='#334155'">👁️ 電腦視覺選型清單</a>
+      
+      <a href="https://deep-learning-101.github.io/Speech-Processing" style="display: block; padding: 10px 12px; text-decoration: none; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe'; this.style.color='#1e40af'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'; this.style.color='#334155'">🎤 語音處理實戰懶人包</a>
+      
+      <a href="https://deep-learning-101.github.io/cyber/LLM-Guard" style="display: block; padding: 10px 12px; text-decoration: none; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe'; this.style.color='#1e40af'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'; this.style.color='#334155'">🛡️ AI 大模型安全護欄</a>
+      
+
+      
+      <a href="https://deep-learning-101.github.io/UPDATE" style="display: block; padding: 10px 12px; text-decoration: none; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe'; this.style.color='#1e40af'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'; this.style.color='#334155'">💡 網站 Changelog (更新日誌)</a>
+    </div>
+
+    <div style="padding: 15px 20px; border-top: 1px solid #f1f5f9; background: #f8fafc;">
+      <div style="font-size: 11px; color: #94a3b8; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">開源論文筆記 (GitHub)</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <a href="https://github.com/Deep-Learning-101/Large-Language-Model-Paper" target="_blank" style="font-size: 11px; font-weight: 600; color: #475569; text-decoration: none; padding: 8px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; transition: all 0.2s;" onmouseover="this.style.borderColor='#94a3b8'" onmouseout="this.style.borderColor='#e2e8f0'">LLM</a>
+        <a href="https://github.com/Deep-Learning-101/Natural-Language-Processing-Paper" target="_blank" style="font-size: 11px; font-weight: 600; color: #475569; text-decoration: none; padding: 8px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; transition: all 0.2s;" onmouseover="this.style.borderColor='#94a3b8'" onmouseout="this.style.borderColor='#e2e8f0'">NLP</a>
+        <a href="https://github.com/Deep-Learning-101/Computer-Vision-Paper" target="_blank" style="font-size: 11px; font-weight: 600; color: #475569; text-decoration: none; padding: 8px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; transition: all 0.2s;" onmouseover="this.style.borderColor='#94a3b8'" onmouseout="this.style.borderColor='#e2e8f0'">CV</a>
+        <a href="https://github.com/Deep-Learning-101/Speech-Processing-Paper" target="_blank" style="font-size: 11px; font-weight: 600; color: #475569; text-decoration: none; padding: 8px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; transition: all 0.2s;" onmouseover="this.style.borderColor='#94a3b8'" onmouseout="this.style.borderColor='#e2e8f0'">Speech</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const btn = document.getElementById('sticky-btn');
+    const panel = document.getElementById('sticky-panel');
+    const close = document.getElementById('sticky-close');
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    };
+
+    close.onclick = (e) => {
+      e.stopPropagation();
+      panel.style.display = 'none';
+    };
+
+    document.addEventListener('click', (e) => {
+      if (!panel.contains(e.target)) panel.style.display = 'none';
+    });
+  })();
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // 監聽整個畫面的點擊事件 
+    document.addEventListener('click', function(e) {
+      let targetLink = e.target.closest('a');
+      if (!targetLink) return; 
+
+      let location = "";
+      if (targetLink.closest('#tonton-sticky-widget')) {
+        location = "bottom_sticky"; 
+      } else if (targetLink.closest('.modern-sidebar-container')) {
+        location = "sidebar";       
+      } else {
+        return; 
+      }
+
+      let linkText = targetLink.innerText.trim();
+      let linkUrl = targetLink.getAttribute('href');
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_nav_link', {
+          'link_text': linkText,       
+          'link_url': linkUrl,         
+          'link_location': location    
+        });
+      }
+    });
+  });
+</script>
 </body>
 </html>
