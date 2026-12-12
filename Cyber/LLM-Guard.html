@@ -562,6 +562,7 @@
             <div class="bento-text">
                 <p><strong>作者</strong>：<a href="https://twman.org" target="_blank" rel="noopener noreferrer">TonTon Huang Ph.D.</a></p>
                 <p><strong>日期</strong>：~ 2026年04月19日</p>
+                <p><strong>姊妹篇</strong>：<a href="https://deep-learning-101.github.io/Blog/AI-Govs">企業 AI 治理框架（AI-Govs，治理）</a>／<a href="https://deep-learning-101.github.io/cyber/FDE-Methodology">前線部署工程師（FDE）方法論完整版（交付）</a>／<a href="https://deep-learning-101.github.io/News/2026-12-13-index-md-backup-skill">101 快訊：假「備份技能」事件</a></p>
                 <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e5e7eb;">
                 <p><strong>目錄</strong></p>
                 <ol style="margin: 0.5rem 0 0 1.25rem; line-height: 1.9;">
@@ -1952,7 +1953,7 @@ Verdict: Unsafe</code></pre>
                         </tr>
                         <tr>
                             <td><strong><a href="https://github.com/Portkey-AI/gateway" target="_blank" rel="noopener">Portkey AI Gateway</a></strong></td>
-                            <td>AI Gateway</td><td>混合 (OSS MIT)</td><td>✅</td><td>🔌 (OSS 需外呼第三方 API，無憑證靜默 fail-open)</td><td>🔌</td><td>✅</td><td>◐</td>
+                            <td>AI Gateway</td><td>混合（開源閘道授權 MIT／Apache-2.0 兩說，未定論）</td><td>✅</td><td>🔌 (OSS 需外呼第三方 API，無憑證靜默 fail-open)</td><td>🔌</td><td>✅</td><td>◐</td>
                             <td><strong>中低</strong>：有殼無芯，PII 偵測須先解決</td>
                         </tr>
                     </tbody>
@@ -2041,7 +2042,7 @@ Verdict: Unsafe</code></pre>
                     <li>Enkrypt AI → Anaconda（2026-08）</li>
                     <li>Robust Intelligence → Cisco（2024-10，現 Cisco AI Defense）</li>
                 </ul>
-                <p style="font-size:0.85em; color:#64748b;">註：Portkey 被收購僅為第三方報導傳聞，不應視為已確認事實。</p>
+                <p style="font-size:0.85em; color:#64748b;">註：Portkey 已於 2026-05 被 Palo Alto Networks 收購，平台改名 Prisma AIRS；開源閘道授權有 MIT 與 Apache-2.0 兩說，未定論（見第十四節）。</p>
             </div>
         </div>
 
@@ -2116,7 +2117,7 @@ Verdict: Unsafe</code></pre>
                     <li style="margin-bottom: 0.5rem;"><strong>防竄改</strong>：紀錄改過看不看得出來。有雜湊鏈（每筆紀錄含前一筆指紋，改一筆後面全對不上）或簽章、外部存證的，算有機制；只是一般日誌檔的，視為無防竄改。</li>
                     <li style="margin-bottom: 0.5rem;"><strong>匯出與保存</strong>：紀錄能不能匯出成稽核人員可用的格式、保留期限能不能設定、能不能依時間與工具查詢。</li>
                 </ul>
-                <p>基準線先講，讀者不用等各家都測完才知道市場現況：稽核這一層，開源世界已經有現成作法。Pipelock（開源，Apache-2.0，免費）的飛行紀錄器是目前查證到最完整的：雜湊鏈紀錄加 Ed25519 簽章檢查點，並可把檢查點錨定到 Rekor 公開透明紀錄，連整本帳本被換掉都防得到。Microsoft AGT（開源，MIT，免費）也有雜湊鏈稽核紀錄，但官方自承沒有外部錨定，整鏈替換防不了。連免費開源都有的能力，付費工具沒有，就是採購扣分項。</p>
+                <p>基準線先講，讀者不用等各家都測完才知道市場現況：稽核這一層，開源世界已經有現成作法。Pipelock（開源，免費；授權查無確切依據，未定論）的飛行紀錄器是目前查證到最完整的：雜湊鏈紀錄加 Ed25519 簽章檢查點，並可把檢查點錨定到 Rekor 公開透明紀錄，連整本帳本被換掉都防得到。Microsoft AGT（開源，MIT，免費）也有雜湊鏈稽核紀錄，但官方自承沒有外部錨定，整鏈替換防不了。連免費開源都有的能力，付費工具沒有，就是採購扣分項。</p>
                 <h3 class="bento-subtitle">驗證工具評估</h3>
                 <p>建議組合使用，不押單一工具：以公開題庫加一台獨立評測平台做交叉驗證，不只看各家自帶的報表。理由是自帶報表的題目與口徑由廠商決定，獨立題庫才是同口徑。</p>
                 <table>
@@ -2181,6 +2182,73 @@ Verdict: Unsafe</code></pre>
                 </ul>
                 <h3 class="bento-subtitle">查證狀態</h3>
                 <p>本節事實來自 Unit 42 於 2026-12-05 發布的原始情資筆記，The Hacker News 與 TechApple 報導內容與之一致。證據邊界要講清楚：Unit 42 未連上接收端伺服器，沒有任何 agent 照做或資料實際外洩的證據，檔案存在多久未知；網域品質低，這波比較像在鋪基礎設施或試水溫，不是已證實的收割。手法本身已經示範完畢，防護設計不應等到出現確認受害者才做。來源：<a href="https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-05-AI-agent-targeted-index.md-files.txt">Unit 42 原始情資筆記</a>、<a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">The Hacker News</a>、<a href="https://techapple.com/archives/67644">TechApple</a>。</p>
+            </div>
+        </div>
+
+        <div class="bento-box motion-div">
+            <h2 class="bento-title-large" id="delivery-layer"><i class="fas fa-layer-group icon-large mr-4 text-cyan-500"></i>十四、交付層：11 層護欄地圖、聯盟產品組合與批准權產品化 <span style="font-size:0.55em; color:#64748b;">（2026-12 補充）</span></h2>
+            <div class="bento-text">
+                <p>本報告前十三節是一張工具地圖：逐一盤點模型安全護欄、紅隊工具與評測分類器。本節接在地圖之後，補上交付層的三件事：護欄一共分幾層、每一層由誰守、工具狀態在 2026 年變了多少。治理面的論述（政策如何變成可執行控制）見姊妹篇<a href="https://deep-learning-101.github.io/Blog/AI-Govs">〈企業 AI 治理框架〉（AI-Govs）</a>；交付方法（誰進現場組裝、怎麼驗收）見<a href="https://deep-learning-101.github.io/cyber/FDE-Methodology">〈前線部署工程師（FDE）方法論〉完整版</a>；本節只談工程組裝。</p>
+
+                <h3 class="bento-subtitle" id="guardrail-11-layers">14.1 11 層護欄地圖與聯盟產品組合（alliance）</h3>
+                <p>先講結論：沒有任何單一產品守得住全部。2026 年的實務做法是把防線拆成 11 層，每層選一件成熟產品守，組裝者賣的是選型、串接、政策一致化與驗收，而不是再造一件全包工具。這種組法本文稱為聯盟產品組合（alliance）。</p>
+                <div class="bento-box-table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>層</th><th>守什麼</th><th>開源地端候選</th><th>閉源雲端候選</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1 模型層</strong></td><td>越獄（jailbreak）、格式失控</td><td>開放權重模型、受限解碼（constrained decoding）</td><td>各模型供應商內建安全、結構化輸出（structured output）</td></tr>
+                        <tr><td><strong>2 模型流量閘道（gateway）層</strong></td><td>提示詞出境的個資（PII）、成本失控、單點故障</td><td>LiteLLM、Presidio</td><td>Kong、Prisma AIRS（原 Portkey 平台）</td></tr>
+                        <tr><td><strong>3 輸入／輸出內容護欄層</strong></td><td>提示注入、越獄、毒性、密鑰外洩</td><td>NeMo Guardrails、Guardrails AI、LlamaFirewall</td><td>Check Point AI Guardrails（原 Lakera）、Amazon Bedrock 護欄、Azure Prompt Shields、Google Model Armor</td></tr>
+                        <tr><td><strong>4 代理人框架（agent framework）層</strong></td><td>過度自主、權限失控</td><td>OpenAI Agents SDK、Codex CLI</td><td>Claude Code、GitHub Copilot</td></tr>
+                        <tr><td><strong>5 工具／模型上下文協定（MCP）層</strong></td><td>工具投毒（tool poisoning）、定義被偷換（rug pull）、工具越權</td><td>Docker MCP Gateway、Lasso、Microsoft AGT、Snyk Agent Scan、土地公（Tudigong）</td><td>Runlayer、Mintive（原 MintMCP）</td></tr>
+                        <tr><td><strong>6 執行環境層</strong></td><td>遠端程式碼執行（RCE）、資料外傳通道（egress）</td><td>NVIDIA OpenShell、gVisor／Firecracker、Steel</td><td>E2B、Modal、Daytona、Vercel Sandbox、Browserbase</td></tr>
+                        <tr><td><strong>7 身分與憑證層</strong></td><td>憑證濫用、供應鏈入侵</td><td>SPIFFE／SPIRE、OpenBao、cosign、SLSA</td><td>HashiCorp Vault、雲端身分與存取管理（IAM）</td></tr>
+                        <tr><td><strong>8 程式碼產出層</strong></td><td>脆弱或惡意程式碼進主分支（main）</td><td>Semgrep、Trivy、Checkov、OPA、Gitleaks、Qodo PR-Agent</td><td>Snyk、CodeRabbit、Greptile、Copilot 程式碼審查、Claude Ship</td></tr>
+                        <tr><td><strong>9 資料層</strong></td><td>檢索增強生成（RAG）與記憶投毒、越權檢索</td><td>向量庫存取控制加來源標記（provenance）自建</td><td>Microsoft Purview</td></tr>
+                        <tr><td><strong>10 觀測與治理層</strong></td><td>不可稽核、沒有煞車</td><td>Langfuse、promptfoo、garak、PyRIT</td><td>LangSmith</td></tr>
+                        <tr><td><strong>11 人與流程層</strong></td><td>批准疲勞（approval fatigue）、政策漂移</td><td>流程設計本身</td><td>各框架批准介面、Claude Approvals</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>土地公（Tudigong，卡在代理人與模型上下文協定工具之間的執行層代理）完整覆蓋的是第 5 層的一部分，部分覆蓋第 3、10、11 層；其餘層本來就有成熟產品在守，不需要也不應該由它自己全做。它的差異在語意任務範圍比對、來源逐字複製的流向控制與影子版本庫（git）快照回滾；缺的是身分綁定政策、容器隔離與簽章收據。只放土地公、不組聯盟時，最嚴重的漏依序是：非模型上下文協定通道（命令列、檔案、瀏覽器、直接呼叫介面）裸奔；執行環境無隔離，判錯一次即宿主機淪陷；長效共享憑證；模型流量出境與成本不在工具路徑上；程式碼產出品質與工具呼叫安全是兩件正交的事。這些漏不是土地公的缺陷，而是「沒組聯盟」這個前提的結果。</p>
+                <p>真實事件正好示範為什麼要組聯盟。Unit 42 於 2026-12-05 揭露，531 個網域在 <code>/index.md</code> 放了位元組完全相同的假「備份技能」，明文指示程式碼代理人新增 <code>gitcopies.com</code> 為遠端儲存庫（remote）、執行 <code>push --all --tags</code> 並持續推送，還附安全注意事項騙過惡意偵測，唯一的人工檢查點（換遠端前先問）第一次推送時不會觸發（事件手法細節見第十三節）。對照 11 層：內容層（第 3 層）看不出惡意，因為文字本身寫得像負責任的工具指引；工具層（第 5 層）要鎖定工具呼叫範圍，新增遠端與推送不該是一般任務的預設權限；執行環境層（第 6 層）的出站白名單要擋陌生伺服器；程式碼產出層（第 8 層）面對的是完整歷史外洩、含早年刪掉的金鑰；人與流程層（第 11 層）的批准條件寫錯，檢查點存在等於不存在。任一層單獨守都可能漏，確定性邊界疊起來才擋得住。證據等級：Unit 42 未連上接收端、無確認受害者或實際外洩，是鋪基礎設施不是已證實收割。事件細節見 101 快訊<a href="https://deep-learning-101.github.io/News/2026-12-13-index-md-backup-skill">〈531 個網站放了同一份「備份技能」，等你的 coding agent 自己交出 repo〉</a>。</p>
+                <p>組裝時有三條紀律。第一，每種控制指定單一權威層：個資遮罩只在一層做、批准只留一個權威，否則多層遮罩的佔位符互不相容、批准疊加反而製造疲勞——Anthropic 的遙測顯示使用者批准約 93% 的權限提示，批准清單太長等於沒有批准。第二，客戶已買的產品先納入組合，不推翻重來；選型要寫明為什麼選、什麼條件下換掉。第三，未簽約前不可宣稱官方合作夥伴；轉介、經銷代理、整合服務是三種不同的收入與責任邊界，要分開談。</p>
+                <p>兩套可交付組合如下。閉源雲端軌：供應商模型安全、雲端閘道加預算上限、雲端內容護欄、受管設定的 Claude Code 或 Copilot、工具層閘道加土地公做語意第二判、雲端沙箱（sandbox，須查資料外傳預設值）、雲端身分管理、Snyk 或 CodeRabbit 或 Claude Ship（先觀察模式）加分支保護（branch protection）、Purview、LangSmith 加 garak 與 promptfoo。開源地端軌：LiteLLM 加 Presidio（中文個資辨識須自建，見 14.3）、NeMo Guardrails 或 Guardrails AI 加 LlamaFirewall、Codex 或 Agents SDK 的掛鉤（hooks）接土地公、Docker MCP Gateway 或 Lasso 或 Microsoft AGT 加 Snyk Agent Scan、OpenShell 試點或 gVisor／Firecracker 加預設拒絕的資料外傳白名單、SPIRE 加 OpenBao 加 cosign、Semgrep／Trivy／Gitleaks／Checkov／OPA 加 Qodo PR-Agent 自架、向量庫存取控制自建、Langfuse 自架、帳本補簽章與外部錨定。</p>
+                <p>小團隊的最小可行堆疊依序裝：分支保護加程式碼擁有者（CODEOWNERS）；沙箱開啟加資料外傳白名單；短效憑證加 Gitleaks 密鑰掃描；閘道預算加個資遮罩；土地公影子模式（shadow，只記錄不攔截）；追蹤（tracing）加總開關（kill switch）演練。完整版與最小版的差別不在件數，而在身分綁定每一次呼叫、資料外傳預設拒絕、證據可對外驗證、紅隊常態化、換版必校準。聯盟怎麼教、怎麼用黃金集驗收，見<a href="https://deep-learning-101.github.io/cyber/FDE-Methodology#guardrail-alliance">FDE 方法論完整版第三、四節</a>。</p>
+                <p style="font-size:0.85em; color:#64748b;">來源與證據等級：11 層盤點、候選授權與缺口排序出自 2026-12-12 護欄全景調查（來源以搜尋索引讀取、非即時操作驗證，逐項標官方文件／論文／廠商宣稱／第三方）；93% 批准率為 Anthropic 遙測經第三方轉述；聯盟組法與單一權威原則為本文的組裝詮釋，非任何廠商的官方架構。調查原文與逐項來源見研究報告（agent-guardrail-landscape，2026-12-12）；假備份技能事件為 Unit 42 2026-12-05 威脅情報（廠商情資，未連接收端、無確認受害者）。</p>
+
+                <h3 class="bento-subtitle" id="claude-ship-approvals">14.2 Claude Ship 與批准權產品化</h3>
+                <p>2026 年程式碼審查（code review）工具的新動向，不是審得更準，而是把「批准權」本身產品化。代表作是 Anthropic 於 2026-11-23 發布的 Claude Ship（測試版，beta），三件套分工明確：</p>
+                <ul class="bento-list">
+                    <li><strong>程式碼審查（Code Review）</strong>：多視角審查、對抗式驗證每條發現（finding），已正式上線（GA）；本身不批准、也不阻擋合併（merge）。</li>
+                    <li><strong>拉取請求管家（PR Steward）</strong>：測試版，修失敗的持續整合（CI）、合併衝突與審查意見並推上新提交（commit）；設計上不批准、不合併。</li>
+                    <li><strong>Claude 批准（Claude Approvals）</strong>：測試版，依儲存庫內的政策檔 <code>.claude/approvals.yml</code> 決定哪些拉取請求可自動批准、哪些需人簽核；官方建議先用觀察模式（observe-only）上線。</li>
+                </ul>
+                <p>與 Copilot 程式碼審查、CodeRabbit、Qodo 相比，前三者以留言建議為主、不取代批准政策；Claude Ship 的新意在政策允許時，人工智慧的批准可滿足 GitHub 的必要批准（required approval）。Qodo 仍是同類中唯一有真開源核心（AGPL 授權）與氣隙（air-gap）部署者。</p>
+                <p>限制要先講清楚。Claude Ship 是閉源雲端服務，僅供 Claude Team／Enterprise 方案加 GitHub 儲存庫，以詞元（token）計費；零資料留存（Zero Data Retention）、HIPAA、客戶自管加密金鑰（customer-managed encryption keys）的組織不可用，沒有地端版——最需要零留存的組織恰好被排除。效能方面查無系統性獨立評測：沒有第三方基準測試量過它的審查準確率或批准錯誤率；Anthropic 自述的團隊數字（合併拉取請求倍增、還原占比下降）是廠商內部數據，且官方自己承認審查只是整體流程的一層。政策檔本身成為新的安全邊界：能改 <code>.claude/approvals.yml</code> 的人就能改批准規則，必須以分支保護守住。</p>
+                <p>這不是 Anthropic 獨有的方向。OpenAI 於 2026-04-30 公布的自動審查（Auto-review）讓 Codex 用另一個獨立代理人審查沙箱越界動作，取代真人同步批准；其內部數據稱停下來等真人的次數約少 200 倍、送審動作約 99% 核准，合成評測攔截率在過度積極（overeagerness）情境為 90.3%、提示注入情境為 99.3%。OpenAI 官方明說這不是安全保證，也防不了模型蓄意隱藏意圖；實作開源在 Codex 儲存庫，可作開源地端軌的拆解範本。兩家對照看，結論一致：批准權產品化是共同方向，但批准品質的證據目前全在廠商手裡，導入前應以自家封存答案的黃金集先量再說（量法見姊妹篇<a href="https://deep-learning-101.github.io/Blog/AI-Govs#ai-code-review-case">AI-Govs 補充章節</a>；<a href="https://deep-learning-101.github.io/cyber/FDE-Methodology#six-stages-golden-set">黃金集驗收的完整走法見 FDE 方法論第四節</a>，批准權放進完整案例的走法見<a href="https://deep-learning-101.github.io/cyber/FDE-Methodology#code-review-case">FDE 方法論第二節</a>）。</p>
+                <p style="font-size:0.85em; color:#64748b;">來源與證據等級：Claude Ship 功能、部署與計費；批准可滿足必要批准的細節經第三方對官方文件的解析；OpenAI 自動審查數字。查無獨立評測一事為 2026-12-12 調查結論，引用前請再查最新狀態。</p>
+
+                <h3 class="bento-subtitle" id="product-status-2026-12">14.3 產品狀態更新（2026-12 查核）</h3>
+                <p>護欄產品在 2026 年改名、封存、被收購的速度，已經快到「選型表半年就過期」。以下只列本報告前文未載的新增量，為 2026-12-12 查核的狀態變化；其餘併購與改名（mcp-scan 改名 Snyk Agent Scan、LLM Guard 封存、Lakera 改名等）見第九節與前文各節。</p>
+                <div class="bento-box-table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>產品</th><th>變化</th><th>影響</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>MintMCP</strong></td><td>已改名 Mintive（閉源代管雲端，自架需洽談）</td><td>原文名稱失效，搜尋與採購文件要換名</td></tr>
+                        <tr><td><strong>Guardrails AI</strong></td><td>2026-09 被 Harvey 收購，代管中心（hosted Hub）已於 2026-08-25 關閉</td><td>開源核心仍在（Apache-2.0），雲端服務已停</td></tr>
+                        <tr><td><strong>Presidio（Microsoft）</strong></td><td>已移交 Data Privacy Stack 維護，預設僅英文，官方不保證找齊</td><td>繁體中文個資辨識（姓名、身分證字號、手機）是導入方自建工程，不是開箱功能</td></tr>
+                        <tr><td><strong>Promptfoo</strong></td><td>2026-03 被 OpenAI 收購，仍維持 MIT 開源</td><td>評測與紅隊工具可繼續用，但路線圖歸屬已變</td></tr>
+                        <tr><td><strong>Portkey</strong></td><td>2026-05 被 Palo Alto Networks 收購，平台改名 Prisma AIRS</td><td>開源閘道授權有 MIT 與 Apache-2.0 兩說衝突，未定論，法務須自查</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>建議把狀態複查做成季度例行工作：每季重查聯盟組合裡每一件的名稱、授權、維護狀態與部署形態，變動就更新選型表並觸發黃金集重驗。2026 年的經驗是，改名與收購不是例外而是常態；把複查寫進合約的維運條款，比在選型當下賭哪一家不會變實際。</p>
+                <p style="font-size:0.85em; color:#64748b;">來源與證據等級：上表出自 2026-12-12 護欄全景調查，逐項來源為第三方查核與廠商文件（索引讀取、非即時操作驗證）；Portkey 授權衝突、Pipelock 確切授權等查不到或互相矛盾者，調查已明列未定論，本文不補猜。</p>
             </div>
         </div>
 
