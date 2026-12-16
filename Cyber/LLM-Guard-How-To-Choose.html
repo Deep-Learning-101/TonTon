@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+    <link rel="canonical" href="https://www.twman.org/Cyber/LLM-Guard-How-To-Choose">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TMM2YX50Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7TMM2YX50Q');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Guard 怎麼選？NeMo Guardrails、Llama Guard、Qwen3Guard、ShieldGemma 比較與安裝 | Deep Learning 101</title>
+    <meta name="description" content="AI 安全護欄工具怎麼選，先講結論：要控制對話流程選 NeMo Guardrails，要分類有害內容且需要中文支援選 Qwen3Guard（Llama Guard、ShieldGemma 官方皆不支援中文），要在程式裡過濾輸入輸出選 Guardrails AI。附比較表、授權與安裝入口。">
+    <meta name="keywords" content="LLM Guard, AI 護欄, guardrail 選型, NeMo Guardrails, Llama Guard, Qwen3Guard, ShieldGemma, Guardrails AI, 中文支援">
+    <meta property="og:title" content="LLM Guard 怎麼選？NeMo Guardrails、Llama Guard、Qwen3Guard、ShieldGemma 比較與安裝 | Deep Learning 101">
+    <meta property="og:description" content="AI 安全護欄工具怎麼選：對話流程選 NeMo Guardrails，中文內容分類選 Qwen3Guard，程式內過濾選 Guardrails AI。附比較表、授權與安裝入口。">
+    <meta property="og:image" content="https://raw.githubusercontent.com/Deep-Learning-101/TonTon/refs/heads/main/_includes/DL101-Logo.jpg">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4046615879480582" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; background-color: #f5f5f7; color: #1d1d1f; }
+        .bento-box { background: #ffffff; border-radius: 1.5rem; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+        .bento-title-large { font-size: 2rem; font-weight: 700; margin-bottom: 1.25rem; color: #1d1d1f; }
+        .bento-text { font-size: 1rem; line-height: 1.75; color: #333; }
+        .bento-text a { color: #0071e3; text-decoration: none; }
+        .bento-text a:hover { text-decoration: underline; }
+        .bento-text p { margin-bottom: 1rem; }
+        .bento-text p:last-child { margin-bottom: 0; }
+        .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .chinese-main-title { font-size: 2.8rem; font-weight: 700; line-height: 1.2; }
+        .tip-box { border-left: 4px solid #30d158; background: #f0faf4; padding: 1rem 1.25rem; border-radius: 0 .75rem .75rem 0; margin: 1rem 0; font-size: .95rem; color: #333; }
+        .pitfall-box { border-left: 4px solid #ff9f0a; background: #fff9f0; padding: 1rem 1.25rem; border-radius: 0 .75rem .75rem 0; margin: 1rem 0; font-size: .95rem; color: #333; }
+        .pitfall-box strong { color: #b45309; }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        th, td { border: 1px solid #e5e5ea; padding: .6rem .75rem; text-align: left; vertical-align: top; }
+        th { background: #f5f5f7; font-weight: 700; }
+        code { background: #f5f5f7; padding: .1rem .35rem; border-radius: .35rem; font-size: .9em; }
+        .table-scroll { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="content-wrapper">
+
+    <div class="bento-box">
+        <h1 class="chinese-main-title">LLM Guard 怎麼選？</h1>
+        <p class="bento-text" style="margin-top:1rem;">NeMo Guardrails、Llama Guard、Qwen3Guard、ShieldGemma、Guardrails AI 比較與安裝。作者：<a href="https://twman.org">TonTon Huang Ph.D.</a>，2026-12-16 更新。本頁是選型入口，完整實測與架構說明在<a href="https://www.twman.org/Cyber/LLM-Guard">護欄工具完整報告</a>；個資偵測與遮罩等資料護欄選型在<a href="https://www.twman.org/Cyber/LLM-Guard-Selection">資料護欄選型比較</a>。</p>
+    </div>
+
+    <div class="bento-box">
+        <h2 class="bento-title-large">先講結論</h2>
+        <div class="bento-text">
+            <p>護欄工具先分兩類，選錯類別比選錯工具更浪費時間。</p>
+            <p><strong>第一類是框架</strong>，決定「在哪裡攔、攔到之後怎麼辦」：NeMo Guardrails 管對話流程，Guardrails AI 管輸入輸出驗證。</p>
+            <p><strong>第二類是分類模型</strong>，決定「這段內容安不安全」：Qwen3Guard、Llama Guard、ShieldGemma、gpt-oss-safeguard。實務上多半是框架加分類模型組合，不是單選。</p>
+            <div class="tip-box"><strong>中文場景先看這一句：</strong>分類模型裡只有 Qwen3Guard 官方支援中文（119 種語言、中文基準評測，未區分繁體與簡體）。Llama Guard 官方 8 種語言不含中文，ShieldGemma 明載僅英文，gpt-oss-safeguard 沒有中文分類的官方宣稱。</div>
+            <div class="pitfall-box"><strong>注意：</strong>llm-guard（Protect AI）儲存庫已於 2026-07-09 封存、不再維護，新專案不建議採用；既有使用者請留意其預設匿名化模型的授權。</div>
+        </div>
+    </div>
+
+    <div class="bento-box">
+        <h2 class="bento-title-large">比較表</h2>
+        <div class="table-scroll">
+        <table>
+            <tr><th>工具</th><th>定位</th><th>授權</th><th>中文支援</th><th>適合誰</th></tr>
+            <tr>
+                <td>NeMo Guardrails（NVIDIA）</td>
+                <td>可程式化對話護欄框架，用 Colang 腳本定義流程</td>
+                <td>開源 Apache-2.0</td>
+                <td>中文姓名辨識實測未通過，需外掛中文命名實體辨識（NER）</td>
+                <td>要控制客服或代理（Agent）對話邊界的開發者</td>
+            </tr>
+            <tr>
+                <td>Qwen3Guard（阿里巴巴）</td>
+                <td>安全分類模型，生成式版與流式檢測版，流式版逐詞監控</td>
+                <td>Apache-2.0，無管制下載</td>
+                <td>支援。官方宣稱 119 種語言並以中文基準評測；未區分繁體與簡體</td>
+                <td>需要中文內容分類、或在意攔截延遲要邊生成邊檢測的人</td>
+            </tr>
+            <tr>
+                <td>Llama Guard（Meta）</td>
+                <td>安全分類模型，判斷輸入與輸出是否不安全；第 4 代為原生多模態</td>
+                <td>Llama 社群授權（Community License），非開源授權，管制下載；商用可，月活躍用戶逾 7 億須另申請</td>
+                <td>不支援。官方 8 種語言不含中文，繁簡皆無</td>
+                <td>英文或多模態圖文審核、能接受生成後檢測延遲的團隊</td>
+            </tr>
+            <tr>
+                <td>ShieldGemma（Google DeepMind）</td>
+                <td>安全分類模型家族，文字版分煽情、危險、仇恨、騷擾四類，另有圖片版</td>
+                <td>Gemma 使用條款（Terms of Use），非 Apache-2.0；管制下載</td>
+                <td>不支援。官方模型卡明載文字版僅英文</td>
+                <td>英文場景需要精準語意分類、做分層篩選第一層的人</td>
+            </tr>
+            <tr>
+                <td>gpt-oss-safeguard（OpenAI）</td>
+                <td>策略推理模型，讀自然語言政策文件再判斷</td>
+                <td>Apache-2.0</td>
+                <td>無官方宣稱。僅有多語言知識測驗含中文分數，官方明言不等於安全分類表現</td>
+                <td>政策常變、不想每次改規則就重訓模型的人；成本與延遲較高</td>
+            </tr>
+            <tr>
+                <td>Guardrails AI</td>
+                <td>輸入輸出驗證框架，預建驗證器加結構化輸出</td>
+                <td>Apache-2.0</td>
+                <td>中文姓名辨識實測未通過</td>
+                <td>要保證結構化輸出、自行組合驗證器的人；管不到代理工具鏈</td>
+            </tr>
+            <tr>
+                <td>llm-guard（Protect AI）</td>
+                <td>防禦性函式庫，掃描器管道過濾進出內容</td>
+                <td>MIT；但儲存庫已封存不再維護，最後版本 0.3.16</td>
+                <td>部分掃描器有：匿名化支援中文命名實體辨識（NER），語言偵測含中文</td>
+                <td>既有使用者維護現況；新專案不建議</td>
+            </tr>
+        </table>
+        </div>
+        <div class="bento-text" style="margin-top:1rem;">
+            <p><strong>中文支援共同提醒（本站實測）：</strong>台灣個資沒有任何工具開箱支援。身分證與手機可用自訂規則加檢查碼處理，中文姓名全部工具實測未能辨識，需加中文命名實體辨識（NER，如 CKIP、HanLP）、商用資料外洩防護（DLP），或把姓名放進結構化欄位從源頭分流。詳見報告的<a href="https://www.twman.org/Cyber/LLM-Guard#tw-zh-findings">台灣與中文資料實測</a>。</p>
+        </div>
+    </div>
+
+    <div class="bento-box">
+        <h2 class="bento-title-large">安裝或上手入口</h2>
+        <div class="bento-text">
+            <p>NeMo Guardrails：<code>pip install nemoguardrails</code>，再建設定資料夾放 <code>config.yml</code>、<code>topics.co</code>、<code>actions.py</code>。完整步驟見報告<a href="https://www.twman.org/Cyber/LLM-Guard#nvidia">NVIDIA 章節</a>。</p>
+            <p>Guardrails AI：<code>pip install guardrails-ai</code> 後執行 <code>guardrails configure</code>；驗證器自 2026-07 起為獨立套件，逐個 <code>pip install guardrails-ai-&lt;名稱&gt;</code> 安裝，舊 hub 方式已淘汰。</p>
+            <p>分類模型（Qwen3Guard、Llama Guard、ShieldGemma、gpt-oss-safeguard）：報告各有操作章節與模型識別碼範例，見<a href="https://www.twman.org/Cyber/LLM-Guard#alibaba">阿里巴巴</a>、<a href="https://www.twman.org/Cyber/LLM-Guard#meta">Meta</a>、<a href="https://www.twman.org/Cyber/LLM-Guard#google">Google</a>、<a href="https://www.twman.org/Cyber/LLM-Guard#openai">OpenAI</a> 章節；上手前先確認授權與硬體需求，Llama Guard 與 ShieldGemma 為管制下載。</p>
+            <p>紅隊驗證（Garak，NVIDIA）：<code>pip install garak</code>，用探針掃描模型漏洞；護欄部署後用它驗證攔截效果。見報告<a href="https://www.twman.org/Cyber/LLM-Guard#red-teaming">紅隊驗證章節</a>。</p>
+        </div>
+    </div>
+
+    <div class="bento-box">
+        <h2 class="bento-title-large">深入閱讀</h2>
+        <div class="bento-text">
+            <p><a href="https://www.twman.org/Cyber/LLM-Guard#what-is-guardrail">護欄是什麼、為什麼需要</a>（報告第一節）</p>
+            <p><a href="https://www.twman.org/Cyber/LLM-Guard#frameworks">框架總覽：NeMo Guardrails、Guardrails AI 架構與安裝</a></p>
+            <p><a href="https://www.twman.org/Cyber/LLM-Guard#comparison-table">完整比較表</a>與<a href="https://www.twman.org/Cyber/LLM-Guard#challenges">共同挑戰與各模型侷限</a></p>
+            <p><a href="https://www.twman.org/Cyber/LLM-Guard-Selection">資料護欄選型比較：10 款工具實測</a>（個資偵測、遮罩、阻擋與場景建議）</p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
