@@ -1,6 +1,6 @@
 # TonTon H.-D. Huang Ph.D. — 企業 AI 落地顧問
 
-> 四大顧問戰略視野 × FDE 實戰部署。專精：地端 LLM 算力健檢、RAG 知識庫 POC、
+> 專精：地端 LLM 算力健檢、RAG 知識庫 POC、
 > AI Agent 自動化、ISO/IEC 42001 AI 治理、LLM 資安護欄。
 
 ## 服務
@@ -10,11 +10,16 @@
 - [ISO 42001 AI 治理](https://www.twman.org/#ai-consulting)
 
 ## 代表作
-- [2026 AI 大模型安全護欄綜合報告](https://www.twman.org/Cyber/LLM-Guard.html)
+- [2026 AI 大模型安全護欄綜合報告](https://www.twman.org/Cyber/LLM-Guard)
+- [LLM Guard 怎麼選？四款 AI 安全護欄比較](https://www.twman.org/Cyber/LLM-Guard-How-To-Choose)
+- [LLM 攻擊手法](https://www.twman.org/Cyber/LLM-Offense)
 - [AI 技術全景摘要](https://www.twman.org/AI/)
+- [語音辨識（ASR）](https://www.twman.org/AI/ASR/)
+- [自然語言處理（NLP）](https://www.twman.org/AI/NLP/)
+- [學術研究](https://www.twman.org/research/)
 - [Deep Learning 101 社群](https://deep-learning-101.github.io/)
 
 ## 關於
 - [關於 TonTon](https://www.twman.org/#about)
-- [經歷](https://www.twman.org/experiences.html)
+- [經歷](https://www.twman.org/experiences)
 - [部落格](https://blog.twman.org/)
